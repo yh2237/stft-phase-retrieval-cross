@@ -1,0 +1,221 @@
+\documentclass[11pt]{article}
+\usepackage{amsmath,amsthm,amsfonts,amssymb}
+\PassOptionsToPackage{hyphens}{url}
+\usepackage{hyperref}
+\usepackage[margin=1in]{geometry}
+\usepackage{microtype}
+
+\newcommand{\C}{\mathbb{C}}
+\newcommand{\R}{\mathbb{R}}
+\newcommand{\N}{\mathbb{N}}
+\newcommand{\Z}{\mathbb{Z}}
+\newcommand{\T}{\mathbb{T}}
+\newcommand{\supp}{\operatorname{supp}}
+\newcommand{\Cross}{\operatorname{Cross}}
+
+\newtheorem{theorem}{Theorem}
+\newtheorem{corollary}{Corollary}
+\newtheorem{remark}{Remark}
+
+\title{Improved Cross-Support Ambiguity Sampling and Composite Obstructions for Finite-Dimensional STFT Phase Retrieval}
+\author{yh\\ \small ORCID: \href{https://orcid.org/0009-0005-1887-9628}{0009-0005-1887-9628}}
+\date{November 2026}
+
+\begin{document}
+\maketitle
+
+\begin{abstract}
+In finite-dimensional short-time Fourier transform (STFT) phase retrieval on $\C^d$, recovering a signal $f \in \C^d$ up to a global phase from $|V_g f|$ is equivalent to recovering $f$ from its ambiguity function $V_f f$ restricted to $\supp(V_g g) \subseteq \Z_d^2$.
+Recently, Bartusel (arXiv:2605.31507, 2026) proved via strong two-window phase retrieval that the cross-shaped set
+$\Cross(m) = (\{-m,\dots,m\}\times\Z_d)\cup(\Z_d\times\{-m,\dots,m\})$
+suffices for recovery from ambiguity samples whenever $m > (d-1)/3$ in general dimensions and $m > (d-1)/4$ in prime dimensions, allowing approximately $\frac{1}{9}d^2$ and $\frac{1}{4}d^2$ zeros in $V_g g$, respectively, while leaving open whether these thresholds can be improved for combined (weak) two-window or single-window phase retrieval.
+
+We answer this question affirmatively by proving via a phase-cancellation difference argument that $m > (d-2)/6$ suffices for ambiguity-sample recovery in \emph{every} dimension $d \ge 2$, increasing the asymptotically permitted number of zeros in $V_g g$ to $\simeq \frac{4}{9}d^2$ ($\approx 44.4\%$ of $\Z_d^2$) in all dimensions.
+In the opposite direction, we construct an explicit closed-form family of non-trivial collision pairs whenever $d = aq$ with $a \ge m+1$ and $q \ge 2m+2$.
+This proves exact sharpness of our threshold at $d \in \{8, 10, 12, 18\}$, and yields a near-complete classification of $\Cross(1)$ in composite dimensions: it is injective for $d \in \{4,6\}$ and non-injective for every composite $d \ge 8$ except possibly $d = 9$.
+As a consequence, in prime dimensions with $(d-2)/6 < m \le (d-1)/4$, every window $g$ with $\supp(V_g g) = \{-m,\dots,m\}\times\Z_d$ yields a pair $(g, \hat{g})$ that does weak but not strong two-window phase retrieval.
+\end{abstract}
+
+\section{Introduction}
+
+Fix an integer $d \ge 2$ and identify signals $f \in \C^d$ with functions $f : \Z_d \to \C$, where $\Z_d = \Z / d\Z$. Define the discrete Fourier transform (DFT)
+\[
+\hat{f}_l = (\mathcal{F} f)_l := \sum_{j=0}^{d-1} f_j z_l^j, \qquad z_l := e^{-2\pi i l / d} \quad (l \in \Z_d),
+\]
+and the discrete short-time Fourier transform (STFT) of $f \in \C^d$ with window $g \in \C^d$:
+\[
+V_g f(k, l) := \sum_{j=0}^{d-1} f_j \overline{g_{j-k}} e^{-2\pi i j l / d} \qquad (k, l \in \Z_d).
+\]
+By the discrete ambiguity identity $\mathcal{F}(|V_g f|^2)(l, -k) = d \cdot V_f f(k, l) \cdot \overline{V_g g(k, l)}$,\footnote{In~\cite[Lemma~2.2(a)]{Bartusel2026}, this identity is printed without the complex conjugate on $V_g g$; with the conventions above the conjugate is required, and supports are unaffected.} measuring $|V_g f|$ on $\Z_d^2$ is equivalent to knowing $V_f f$ on $\supp(V_g g)$.
+A fundamental open problem in finite-dimensional STFT phase retrieval is determining how many---and which---entries of $V_g g$ may vanish while $g$ still recovers every $f \in \C^d$ up to a global phase $\gamma \in \T := \{z \in \C : |z| = 1\}$.
+
+We use the following terminology (cf.~\cite{Bartusel2026}). A sampling set $\Omega \subseteq \Z_d^2$ is called \emph{injective} (for ambiguity sampling) if $V_h h\vert_{\Omega} = V_f f\vert_{\Omega}$ implies $h \in \T f$ for all $f, h \in \C^d$. A signal $f \in \C^d$ is \emph{phase retrievable} with respect to a window $g \in \C^d$ if $|V_g h| = |V_g f|$ implies $h \in \T f$, and $g$ \emph{does (single-window) STFT phase retrieval} if every $f \in \C^d$ is phase retrievable with respect to $g$. A pair of windows $(g_1, g_2)$ \emph{does weak two-window phase retrieval} if $|V_{g_1} h| = |V_{g_1} f|$ and $|V_{g_2} h| = |V_{g_2} f|$ jointly imply $h \in \T f$ for all $f, h \in \C^d$, and \emph{does strong two-window phase retrieval} if every $f \in \C^d$ is phase retrievable with respect to at least one of $g_1$ or $g_2$.
+
+For $m \in \N_0$, define the cross-shaped sampling set
+\[
+\Cross(m) := \big(\{-m, \dots, m\} \times \Z_d\big) \cup \big(\Z_d \times \{-m, \dots, m\}\big) \subseteq \Z_d^2.
+\]
+When $0 \le m < \frac{d-1}{2}$, its complement is the square zero-hole
+\[
+M_d(m) := \Z_d^2 \setminus \Cross(m) = \{m+1, \dots, d-m-1\}^2, \qquad |M_d(m)| = (d - 2m - 1)^2.
+\]
+Bartusel~\cite{Bartusel2026} introduced a \emph{strong} two-window approach with windows $(g, \hat{g})$ and showed that $\Cross(m)$ is sufficient for ambiguity sampling (and hence for single-window STFT phase retrieval whenever $\Cross(m) \subseteq \supp(V_g g)$) for $m > \frac{d-1}{3}$ in general dimensions ($|M_d(m)| \simeq \frac{1}{9}d^2$) and $m > \frac{d-1}{4}$ in prime dimensions ($|M_d(m)| \simeq \frac{1}{4}d^2$).
+Although $m > \frac{d-1}{4}$ is sharp for \emph{strong} two-window phase retrieval in prime dimensions~\cite[Corollary~2.8]{Bartusel2026}, Bartusel noted that it is unknown whether the \emph{combined} (weak) measurements $|V_g f|$ and $|V_{\hat{g}} f|$ suffice in this situation, and that this sharpness does not necessarily carry over to $\Cross(m)$ ambiguity sampling and single-window phase retrieval.
+
+In this note we establish two main results:
+\begin{enumerate}
+\item \textbf{Theorem~\ref{thm:cross-bound}}: For \emph{every} integer $d \ge 2$, $m > \frac{d-2}{6}$ suffices for $\Cross(m)$ ambiguity sampling, single-window STFT phase retrieval (with $\Cross(m) \subseteq \supp(V_g g)$), and weak two-window phase retrieval for $(g, \hat{g})$. This improves the allowed number of zeros to $\simeq \frac{4}{9}d^2$ in all dimensions $d \ge 6$.
+\item \textbf{Theorem~\ref{thm:composite-obstruction}}: Whenever $d = a q$ with integers $a \ge m+1$ and $q \ge 2m+2$, $\Cross(m)$ is \emph{not} injective, witnessed by an explicit closed-form collision pair $(f, h)$. In particular, Theorem~\ref{thm:cross-bound} is exact at $d \in \{8, 10, 12, 18\}$, and $\Cross(1)$ is non-injective for every composite $d \ge 8$ except possibly $d = 9$.
+\end{enumerate}
+Combining both theorems with~\cite[Corollary~2.8]{Bartusel2026}, Corollary~\ref{cor:weak-strong} separates weak from strong two-window phase retrieval: in prime dimensions with $\frac{d-2}{6} < m \le \frac{d-1}{4}$, every window $g$ with $\supp(V_g g) = \{-m,\dots,m\} \times \Z_d$ yields a pair $(g, \hat{g})$ that does weak but not strong two-window phase retrieval, whereas whenever $d = aq$ with $a \ge m+1$ and $q \ge 2m+2$, such pairs fail even weak two-window phase retrieval.
+
+\section{Improved Sufficient Bound: \texorpdfstring{$m > (d-2)/6$}{m > (d-2)/6} for All Dimensions}
+
+\begin{theorem}\label{thm:cross-bound}
+Let $d \ge 2$ be an integer and let $m \in \N_0$ satisfy
+\[
+m > \frac{d - 2}{6}.
+\]
+If $f, h \in \C^d$ satisfy $V_h h\vert_{\Cross(m)} = V_f f\vert_{\Cross(m)}$, then there exists $\gamma \in \T$ such that $h = \gamma f$.
+\end{theorem}
+
+\begin{proof}
+If $f = 0$, then $\|h\|_2^2 = V_h h(0,0) = V_f f(0,0) = 0$, so $h = 0$. Assume $f \neq 0$ and suppose for contradiction that $h \notin \T f$. Since $d \ge 2$ and $m > \frac{d-2}{6} \ge 0$, we have $m \ge 1$.
+
+\medskip
+\noindent\textbf{Step 1 (Time-domain component-gap decomposition).}
+For each fixed $k \in \{-m, \dots, m\}$, we have $V_h h(k, l) = V_f f(k, l)$ for all $l \in \Z_d$. Applying the 1D inverse DFT in $l$ gives
+\begin{equation}\label{eq:time-lags}
+h_j \overline{h_{j-k}} = f_j \overline{f_{j-k}} \qquad \forall j \in \Z_d, \ \forall k \in \{-m, \dots, m\}.
+\end{equation}
+For $k = 0$, this yields $|h_j|^2 = |f_j|^2$ for all $j \in \Z_d$, so $S := \supp(f) = \supp(h) \neq \emptyset$. Define $\alpha(j) := h_j / f_j \in \T$ for $j \in S$. By~\eqref{eq:time-lags}, whenever $j_1, j_2 \in S$ satisfy $\operatorname{dist}_{\Z_d}(j_1, j_2) := \min\{(j_1 - j_2) \bmod d,\, (j_2 - j_1) \bmod d\} \le m$, we have $h_{j_1}\overline{h_{j_2}} = f_{j_1}\overline{f_{j_2}} \neq 0$ and therefore $\alpha(j_1) = \alpha(j_2)$.
+
+Consider the graph on $S$ joining $j_1, j_2 \in S$ whenever $\operatorname{dist}_{\Z_d}(j_1, j_2) \le m$. Because $S$ lies on the cycle $\Z_d$, its complement $\Z_d \setminus S$ contains $r \ge 0$ maximal contiguous cyclic blocks $G_1, \dots, G_r$ of length $|G_a| \ge m$. If $r \le 1$, removing at most one zero block leaves a single connected component on $S$, forcing $\alpha$ to be constant on $S$ and $h \in \T f$, a contradiction. Hence $r \ge 2$.
+
+Removing $G_1, \dots, G_r$ partitions $\Z_d$ cyclically into alternating disjoint contiguous blocks
+\[
+\Z_d = \widetilde{C}_1 \sqcup G_1 \sqcup \widetilde{C}_2 \sqcup G_2 \sqcup \dots \sqcup \widetilde{C}_r \sqcup G_r,
+\]
+with $|\widetilde{C}_a| \ge 1$, $|G_a| \ge m$, and $\sum_{a=1}^r (|\widetilde{C}_a| + |G_a|) = d$. Within each $\widetilde{C}_a$, consecutive elements of $S \cap \widetilde{C}_a$ have cyclic distance at most $m$ (otherwise a zero block of length $\ge m$ would lie inside $\widetilde{C}_a$), so there exists $\alpha_a \in \T$ such that $h_j = \alpha_a f_j$ for all $j \in S \cap \widetilde{C}_a$. Since $f_j = h_j = 0$ on $\widetilde{C}_a \setminus S$, we have $h_j = \alpha_a f_j$ for \emph{all} $j \in \widetilde{C}_a$.
+
+\medskip
+\noindent\textbf{Step 2 (Frequency-domain decomposition).}
+By time-frequency duality~\cite[Lemma~2.2(c)]{Bartusel2026}, $V_{\hat{f}}\hat{f}(k, l) = d \cdot e^{-2\pi i k l / d} V_f f(-l, k)$. Since $\Cross(m)$ is invariant under $(k, l) \mapsto (-l, k)$, we have $V_{\hat{h}}\hat{h}\vert_{\Cross(m)} = V_{\hat{f}}\hat{f}\vert_{\Cross(m)}$. Since the DFT is linear and injective, $\hat{f} \neq 0$ and $\hat{h} \notin \T \hat{f}$, so applying Step~1 to $(\hat{f}, \hat{h})$ yields $s \ge 2$ disjoint maximal contiguous zero blocks $\widehat{G}_1, \dots, \widehat{G}_s \subseteq \Z_d \setminus \widehat{S}$ (where $\widehat{S} := \supp(\hat{f}) = \supp(\hat{h})$) of lengths $|\widehat{G}_b| \ge m$. In particular,
+\begin{equation}\label{eq:freq-zeros}
+Z(\hat{f}) := |\Z_d \setminus \widehat{S}| \ge \sum_{b=1}^s |\widehat{G}_b| \ge s m.
+\end{equation}
+
+\medskip
+\noindent\textbf{Step 3 (Phase-cancellation difference signal and polynomial root bound).}
+Fix any $a \in \{1, \dots, r\}$ and set $u_a := h - \alpha_a f$. Since $h \notin \T f$, we have $u_a \neq 0$. By Step~1, $u_a$ vanishes identically on the contiguous cyclic block $B_a := G_{a-1} \cup \widetilde{C}_a \cup G_a$ (indices modulo $r$). Because $r \ge 2$, the three sets are pairwise disjoint, so
+\begin{equation}\label{eq:La-min}
+L_a := |B_a| = |G_{a-1}| + |\widetilde{C}_a| + |G_a| \ge 2m + 1.
+\end{equation}
+Choose a cyclic translation $T_{k_0} u_a$ mapping $B_a$ to $\{d - L_a, \dots, d - 1\}$, so that $\supp(T_{k_0} u_a) \subseteq \{0, 1, \dots, d - 1 - L_a\}$. Then
+\[
+(\widehat{T_{k_0} u_a})_l = \sum_{j=0}^{d - 1 - L_a} (T_{k_0} u_a)_j z_l^j
+\]
+is a nonzero polynomial of degree at most $d - 1 - L_a$ evaluated at the $d$ distinct $d$-th roots of unity $z_0, \dots, z_{d-1}$, and thus has at most $d - 1 - L_a$ zeros. Since translation multiplies the DFT by a nowhere-vanishing phase factor $z_l^{k_0}$, $\widehat{u_a}$ has at most $d - 1 - L_a$ zeros. On the other hand, $\widehat{u_a} = \hat{h} - \alpha_a \hat{f}$ vanishes on $\Z_d \setminus \widehat{S}$, so by~\eqref{eq:freq-zeros} it has at least $sm$ zeros. Thus, for every $a \in \{1, \dots, r\}$,
+\begin{equation}\label{eq:main-ub}
+L_a + s m \le d - 1.
+\end{equation}
+Furthermore, summing $L_a$ over $a = 1, \dots, r$ gives
+\[
+\sum_{a=1}^r L_a = 2 \sum_{a=1}^r |G_a| + \sum_{a=1}^r |\widetilde{C}_a| = d + \sum_{a=1}^r |G_a| \ge d + r m,
+\]
+whence
+\begin{equation}\label{eq:La-avg}
+\max_{1 \le a \le r} L_a \ge \frac{d}{r} + m.
+\end{equation}
+
+\medskip
+\noindent\textbf{Step 4 (Exhaustive case analysis on $(r, s)$).}
+\begin{itemize}
+\item \emph{Case 1 ($r = 2$, $s \ge 2$)}: Combining~\eqref{eq:La-avg} and~\eqref{eq:main-ub} gives $\frac{d}{2} + m + 2m \le d - 1$, i.e.\ $6m \le d - 2$.
+\item \emph{Case 2 ($r \ge 3$, $s = 2$)}: By time-frequency duality, interchanging $(f, h)$ with $(\hat{f}, \hat{h})$ swaps $r$ and $s$, reducing to Case~1 and yielding $6m \le d - 2$.
+\item \emph{Case 3 ($r = 3$, $s = 3$)}: Combining~\eqref{eq:La-avg} and~\eqref{eq:main-ub} gives $\frac{d}{3} + m + 3m \le d - 1$, i.e.\ $12m \le 2d - 3$. Since $12m$ is even and $2d - 3$ is odd, $12m \le 2d - 4$, so $6m \le d - 2$.
+\item \emph{Case 4 ($r \ge 3, s \ge 4$ or $r \ge 4, s \ge 3$)}: By time-frequency duality, assume $r \ge 3$ and $s \ge 4$. Substituting~\eqref{eq:La-min} into~\eqref{eq:main-ub} yields $(2m + 1) + 4m \le d - 1$, i.e.\ $6m \le d - 2$.
+\end{itemize}
+In all cases $m \le \frac{d-2}{6}$, contradicting $m > \frac{d-2}{6}$.
+\end{proof}
+
+\begin{corollary}\label{cor:single-weak}
+Let $d \ge 2$ be an integer and let $m \in \N_0$ satisfy $m > \frac{d-2}{6}$.
+\begin{enumerate}
+\item[(i)] Every window $g \in \C^d$ with $\Cross(m) \subseteq \supp(V_g g)$ does single-window STFT phase retrieval.
+\item[(ii)] Every window $g \in \C^d$ with $\{-m,\dots,m\} \times \Z_d \subseteq \supp(V_g g)$ yields a pair $(g, \hat{g})$ that does weak two-window STFT phase retrieval.
+\item[(iii)] For $d \ge 6$ and $m = \lfloor (d-2)/6 \rfloor + 1 \le \frac{d+4}{6}$, we have $0 < m < \frac{d-1}{2}$ and the permitted square zero-hole $M_d(m) = \Z_d^2 \setminus \Cross(m)$ satisfies
+\[
+|M_d(m)| = (d - 2m - 1)^2 \ge \left(\frac{2d - 7}{3}\right)^2 \simeq \frac{4}{9} d^2.
+\]
+\end{enumerate}
+\end{corollary}
+
+\begin{proof}
+For (i), the ambiguity identity $\mathcal{F}(|V_g f|^2)(l, -k) = d \cdot V_f f(k, l) \cdot \overline{V_g g(k, l)}$ shows that $|V_g h| = |V_g f|$ implies $V_h h = V_f f$ on $\supp(V_g g) \supseteq \Cross(m)$, so Theorem~\ref{thm:cross-bound} yields $h \in \T f$. For (ii), time-frequency duality gives $\supp(V_{\hat{g}}\hat{g}) \supseteq \Z_d \times \{-m,\dots,m\}$, so $|V_g h| = |V_g f|$ and $|V_{\hat{g}} h| = |V_{\hat{g}} f|$ jointly determine $V_f f$ on $\Cross(m)$. Part (iii) is a direct substitution noting that $d - 2m - 1 \ge d - 2\cdot\frac{d+4}{6} - 1 = \frac{2d-7}{3} > 0$ for all $d \ge 6$, with equality whenever $d \equiv 2 \pmod 6$.
+\end{proof}
+
+\section{Explicit Composite Obstructions and Classification of \texorpdfstring{$\Cross(1)$}{Cross(1)}}
+
+\begin{theorem}\label{thm:composite-obstruction}
+Let $m \in \N$ ($m \ge 1$) and suppose $d = a q$ for integers $a \ge m + 1$ and $q \ge 2m + 2$. Then $\Cross(m)$ is not injective: there exist $f, h \in \C^d$ with $h \notin \T f$ and $V_h h\vert_{\Cross(m)} = V_f f\vert_{\Cross(m)}$.
+\end{theorem}
+
+\begin{proof}
+Define two $q$-periodic signals $f_A, f_B \in \C^d$ by
+\[
+(f_A)_j := \begin{cases} 1, & j \equiv 0 \pmod q, \\ 0, & \text{otherwise}, \end{cases}
+\qquad
+(f_B)_j := \begin{cases} i, & j \equiv m+1 \text{ or } j \equiv q - (m+1) \pmod q, \\ 0, & \text{otherwise}, \end{cases}
+\]
+where for $q = 2m + 2$ the two residues coincide and $(f_B)_j = i$ for $j \equiv m+1 \pmod q$. Set $f := f_A + f_B$ and $h := f_A - f_B$.
+
+\begin{enumerate}
+\item \emph{Non-triviality}: Since $0 < m + 1 < q$, we have $0 \not\equiv \pm(m+1) \pmod q$, so $f_A$ and $f_B$ have disjoint nonempty supports. At $j = 0$, $h_0 / f_0 = 1$, while at $j = m + 1$, $h_{m+1} / f_{m+1} = -1$; hence $h \notin \T f$.
+\item \emph{Time-domain lags ($k \in \{-m,\dots,m\}$)}: The cyclic distance in $\Z_q$ between $0$ and $\{m+1, q-(m+1)\}$ is $m + 1 > m$. Thus no pair $(j, j-k)$ with $|k| \le m$ has one index in $\supp(f_A)$ and the other in $\supp(f_B)$. Consequently,
+\[
+h_j \overline{h_{j-k}} = (f_A)_j \overline{(f_A)_{j-k}} + (f_B)_j \overline{(f_B)_{j-k}} = f_j \overline{f_{j-k}} \qquad \forall j \in \Z_d,\ \forall k \in \{-m,\dots,m\},
+\]
+so $V_h h(k, l) = V_f f(k, l)$ for all $k \in \{-m,\dots,m\}$ and $l \in \Z_d$.
+\item \emph{Frequency-domain lags ($l \in \{-m,\dots,m\}$)}: Because $f_A$ and $f_B$ are $q$-periodic on $\Z_{aq}$, their DFTs vanish outside the subgroup $a\Z_d$. Since $a \ge m + 1$, distinct elements of $a\Z_d$ have cyclic distance at least $a > m$, so $\hat{h}_l \overline{\hat{h}_{l-k}} = 0 = \hat{f}_l \overline{\hat{f}_{l-k}}$ for all $l \in \Z_d$ and $k \in \{-m,\dots,m\}\setminus\{0\}$. For $k = 0$, $f_A$ is real and even ($(f_A)_{-j} = (f_A)_j$), so $\widehat{f_A}_l \in \R$, while $f_B$ is purely imaginary and even ($(f_B)_{-j} = (f_B)_j$), so $\widehat{f_B}_l \in i\R$. Hence $\hat{h}_l = \widehat{f_A}_l - \widehat{f_B}_l = \overline{\hat{f}_l}$ and $|\hat{h}_l|^2 = |\hat{f}_l|^2$ for all $l \in \Z_d$. By time-frequency duality, $V_h h(k, l) = V_f f(k, l)$ for all $k \in \Z_d$ and $l \in \{-m,\dots,m\}$. \qedhere
+\end{enumerate}
+\end{proof}
+
+\begin{corollary}\label{cor:cross1-composite}
+For $\Cross(1)$:
+\begin{enumerate}
+\item[(i)] $\Cross(1)$ is injective for all $d \in \{2, 3, 4, 5, 6, 7\}$.
+\item[(ii)] $\Cross(1)$ is non-injective for every composite integer $d \ge 8$ with $d \neq 9$.
+\item[(iii)] Theorem~\ref{thm:cross-bound} is exact at $d \in \{8, 10, 12\}$ ($m = 1$ fails, $m = 2$ succeeds) and at $d = 18$ ($m = 2$ fails with $a = 3, q = 6$, $m = 3$ succeeds). These are the only dimensions in which Theorem~\ref{thm:composite-obstruction} applies with $m = \lfloor (d-2)/6 \rfloor \ge 1$, the largest $m$ not covered by Theorem~\ref{thm:cross-bound}.
+\end{enumerate}
+\end{corollary}
+
+\begin{proof}
+Part (i) follows from Theorem~\ref{thm:cross-bound} since $1 > (d-2)/6$ for $d \le 7$. For (ii), write a composite $d \ge 8$ ($d \neq 9$) as $d = a b$ with $a, b \ge 2$. If both $a, b \le 3$, then $d \in \{4, 6, 9\}$, contradicting $d \ge 8$ and $d \neq 9$. Thus $\max(a, b) \ge 4$ and $\min(a, b) \ge 2$, so Theorem~\ref{thm:composite-obstruction} applies with $m = 1$. For (iii), Theorem~\ref{thm:cross-bound} gives injectivity for $m = \lfloor (d-2)/6 \rfloor + 1$, which equals $2$ for $8 \le d \le 13$ and $3$ for $14 \le d \le 19$, while Theorem~\ref{thm:composite-obstruction} gives non-injectivity for $m = 1$ at $d = 8 = 2 \cdot 4$, $10 = 2 \cdot 5$, $12 = 2 \cdot 6$ and for $m = 2$ at $d = 18 = 3 \cdot 6$. Conversely, let $m = \lfloor (d-2)/6 \rfloor \ge 1$, so that $d \le 6m + 7$. Theorem~\ref{thm:composite-obstruction} requires $d = aq \ge (m+1)(2m+2) = 2(m+1)^2$, hence $2(m+1)^2 \le 6m + 7$, i.e.\ $2m^2 - 2m - 5 \le 0$, which forces $m \le 2$. For $m = 1$ ($8 \le d \le 13$), a factorization $d = aq$ with $a \ge 2$, $q \ge 4$ exists exactly for $d \in \{8, 10, 12\}$; for $m = 2$ ($14 \le d \le 19$), one with $a \ge 3$, $q \ge 6$ exists only for $d = 18$.
+\end{proof}
+
+\begin{corollary}\label{cor:weak-strong}
+Let $d \ge 2$, let $m \in \N$ with $m < \frac{d-1}{2}$, and let $g \in \C^d$ satisfy $\supp(V_g g) = \{-m,\dots,m\} \times \Z_d$. Such windows exist, e.g.\ $g_j = 2^j$ for $0 \le j \le m$ and $g_j = 0$ otherwise~\cite[Example~2.9]{Bartusel2026}; the proof given there does not use the assumptions $d \ge 6$ and $m > m^{\ast}$ made in that example (where $m^{\ast} = \frac{d-1}{4}$ for prime $d$ and $m^{\ast} = \frac{d-1}{3}$ otherwise, as in~\cite[Theorem~2.6]{Bartusel2026}). Then the pair $(g, \hat{g})$ does weak two-window phase retrieval if and only if $\Cross(m)$ is injective. In particular:
+\begin{enumerate}
+\item[(i)] if $d$ is prime and $\frac{d-2}{6} < m \le \frac{d-1}{4}$, then $(g, \hat{g})$ does weak, but not strong, two-window phase retrieval;
+\item[(ii)] if $d = aq$ with $a \ge m+1$ and $q \ge 2m+2$, then $(g, \hat{g})$ does not do weak two-window phase retrieval.
+\end{enumerate}
+\end{corollary}
+
+\begin{proof}
+Since the two-dimensional DFT is invertible, the ambiguity identity shows that $|V_g h| = |V_g f|$ holds if and only if $V_h h \cdot \overline{V_g g} = V_f f \cdot \overline{V_g g}$, i.e.\ if and only if $V_h h = V_f f$ on $\supp(V_g g) = \{-m,\dots,m\} \times \Z_d$. By time-frequency duality, $\supp(V_{\hat{g}}\hat{g}) = \Z_d \times \{-m,\dots,m\}$, so likewise $|V_{\hat{g}} h| = |V_{\hat{g}} f|$ if and only if $V_h h = V_f f$ on $\Z_d \times \{-m,\dots,m\}$. Hence the combined measurements of $f$ and $h$ coincide if and only if $V_h h = V_f f$ on $\Cross(m)$, which proves the equivalence. Part (i) follows from Theorem~\ref{thm:cross-bound} together with~\cite[Corollary~2.8]{Bartusel2026}, and part (ii) from Theorem~\ref{thm:composite-obstruction}.
+\end{proof}
+
+\begin{remark}
+Two natural questions remain open: (1) determining whether $\Cross(1)$ is injective at the single remaining composite dimension $d = 9$ and for prime dimensions $d \ge 11$; and (2) constructing explicit windows $g \in \C^d$ whose ambiguity functions realize square zero-holes of cardinality scaling as $\frac{4}{9}d^2$, extending the $2\times 2$ and $4\times 4$ constructions of~\cite[Examples~3.3]{Bartusel2026}.
+\end{remark}
+
+\section*{Code and Verification Availability}
+The accompanying Lean~4 formalizations of the combinatorial/arithmetic cores (\nolinkurl{CrossBound.lean}, \nolinkurl{Theorem2Core.lean}), exact SymPy symbolic verification and numerical STFT checks (\nolinkurl{verify_cross_theorems.py}), and exploratory scripts are publicly available at \url{https://github.com/yh2237/stft-phase-retrieval-cross}. The proof strategy, composite counterexample construction, verification scripts, and Lean~4 core formalizations were developed with AI assistance. The combinatorial and arithmetic cores are checked in Lean~4 and the closed-form collisions of Theorem~\ref{thm:composite-obstruction} are verified exactly in SymPy; the analytic DFT/STFT steps are checked by hand.
+
+\begin{thebibliography}{9}
+\bibitem{Bartusel2026}
+D.~Bartusel, \emph{Uncertainty Principles as a Tool for STFT Phase Retrieval}, arXiv:2605.31507 (2026), \url{https://arxiv.org/abs/2605.31507}.
+\end{thebibliography}
+
+\end{document}

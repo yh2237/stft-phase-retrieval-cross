@@ -1,0 +1,36 @@
+cff-version: 1.2.0
+message: "If you use this manuscript, Lean 4 formalizations, or verification scripts, please cite this work as below."
+title: "Improved Cross-Support Ambiguity Sampling and Composite Obstructions for Finite-Dimensional STFT Phase Retrieval"
+type: software
+authors:
+  - name: "yh"
+    orcid: "https://orcid.org/0009-0005-1887-9628"
+repository-code: "https://github.com/yh2237/stft-phase-retrieval-cross"
+url: "https://github.com/yh2237/stft-phase-retrieval-cross"
+date-released: "2026-11-29"
+abstract: >-
+  Proof manuscript, Lean 4 formalizations of the combinatorial/arithmetic cores,
+  and SymPy/numerical verification scripts for finite-dimensional STFT phase
+  retrieval from cross-shaped ambiguity samples
+  Cross(m) = ({-m,...,m} x Z_d) U (Z_d x {-m,...,m}).
+  We prove that m > (d-2)/6 suffices for every d >= 2, improving the thresholds
+  m > (d-1)/3 (general d) and m > (d-1)/4 (prime d) of Bartusel (arXiv:2605.31507),
+  and construct explicit collisions whenever d = aq with a >= m+1 and q >= 2m+2,
+  which show that the threshold is sharp at d in {8, 10, 12, 18}.
+  As a consequence, in prime dimensions with (d-2)/6 < m <= (d-1)/4, windows g
+  with supp(V_g g) = {-m,...,m} x Z_d give pairs (g, ĝ) that do weak but not
+  strong two-window phase retrieval.
+
+
+  Licensing: source code and Lean 4 files (*.py, *.lean) are under the MIT License;
+  the manuscript, proofs and README (paper/, proof_cross_m.md, README.md) are under
+  CC BY 4.0. See the LICENSE file for details.
+# Software license only; the manuscript and proofs are CC BY 4.0 (see abstract and LICENSE).
+# CFF reads a license list as "OR", so the two licenses are not listed together here.
+license: MIT
+keywords:
+  - STFT phase retrieval
+  - ambiguity function
+  - uncertainty principle
+  - Lean 4
+  - symbolic verification

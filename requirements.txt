@@ -1,0 +1,7 @@
+# Core verification (verify_cross_theorems.py)
+numpy>=1.24
+sympy>=1.12
+
+# Exploratory numerical search scripts (stft_pr_lab.py, exp_d5_d7.py, verify_cross_m1.py)
+scipy>=1.11
+torch>=2.0
