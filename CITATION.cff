@@ -7,7 +7,8 @@ authors:
     orcid: "https://orcid.org/0009-0005-1887-9628"
 repository-code: "https://github.com/yh2237/stft-phase-retrieval-cross"
 url: "https://github.com/yh2237/stft-phase-retrieval-cross"
-date-released: "2026-11-29"
+doi: "10.5281/zenodo.24660589"
+date-released: "2026-11-30"
 abstract: >-
   Proof manuscript, Lean 4 formalizations of the combinatorial/arithmetic cores,
   and SymPy/numerical verification scripts for finite-dimensional STFT phase

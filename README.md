@@ -1,5 +1,7 @@
 # Improved Cross-Support Ambiguity Sampling and Composite Obstructions for Finite-Dimensional STFT Phase Retrieval
 
+[![DOI](https://zenodo.org/badge/DOI/10.5281/zenodo.24660589.svg)](https://doi.org/10.5281/zenodo.24660589)
+
 This repository contains the proof manuscript, formal Lean 4 verification of core combinatorial/arithmetic lemmas, and symbolic/numerical verification scripts answering an open question from D. Bartusel, *Uncertainty Principles as a Tool for STFT Phase Retrieval* ([arXiv:2605.31507](https://arxiv.org/abs/2605.31507), 2026) in the affirmative.
 
 ## Main Results
