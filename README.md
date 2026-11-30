@@ -4,6 +4,8 @@
 
 This repository contains the proof manuscript, formal Lean 4 verification of core combinatorial/arithmetic lemmas, and symbolic/numerical verification scripts answering an open question from D. Bartusel, *Uncertainty Principles as a Tool for STFT Phase Retrieval* ([arXiv:2605.31507](https://arxiv.org/abs/2605.31507), 2026) in the affirmative.
 
+**Paper (PDF):** [`paper/cross_stft_pr.pdf`](paper/cross_stft_pr.pdf)
+
 ## Main Results
 
 For $d \ge 2$ and $m \in \mathbb{N}_0$, let
@@ -27,6 +29,7 @@ $$
 ## Repository Structure
 
 - `paper/cross_stft_pr.tex` — LaTeX manuscript with full proofs and corollaries.
+- `paper/cross_stft_pr.pdf` — Compiled PDF of the manuscript (pdfLaTeX).
 - `proof_cross_m.md` — Markdown version of the complete proofs.
 - `CrossBound.lean` — Lean 4 formal proof of the combinatorial/arithmetic case-analysis core of Theorem 1 (zero `sorry`, standard axioms `[propext, Quot.sound]`).
 - `Theorem2Core.lean` — Lean 4 formal proof of the time/frequency separation lemmas in Theorem 2 and the composite factorization lemma in Corollary 2 (zero `sorry`, standard axioms only).
@@ -47,6 +50,9 @@ python verify_cross_theorems.py
 # Lean 4 formal verification (tested with Lean 4.36.0)
 lean CrossBound.lean
 lean Theorem2Core.lean
+
+# Rebuild the PDF (run twice to resolve cross-references)
+cd paper && pdflatex cross_stft_pr.tex && pdflatex cross_stft_pr.tex
 ```
 
 ## AI-Assisted Research Disclosure

@@ -1,5 +1,5 @@
 cff-version: 1.2.0
-message: "If you use this manuscript, Lean 4 formalizations, or verification scripts, please cite this work as below."
+message: "If you use this manuscript, the Lean 4 formalizations, or the verification scripts, please cite this work."
 title: "Improved Cross-Support Ambiguity Sampling and Composite Obstructions for Finite-Dimensional STFT Phase Retrieval"
 type: software
 authors:
